@@ -21,9 +21,9 @@ const int weights[5] = {-5, -3, 1, 3, 5};
 /*
  * Motor value boundts
  */
-int optimum_duty_cycle = 57;
-int lower_duty_cycle = 45;
-int higher_duty_cycle = 65;
+int optimum_duty_cycle = 72;
+int lower_duty_cycle = 60;
+int higher_duty_cycle = 80;
 float left_duty_cycle = 0, right_duty_cycle = 0;
 
 /*

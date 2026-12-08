@@ -86,13 +86,13 @@ esac
     pushd "$HOME"/esp || (echo "Error: Cannot Make Directory" && exit 1)
 
     # Clone ESP-IDF Repository
-    git clone -b release/v5.1 --recursive https://github.com/espressif/esp-idf.git --depth 1
+    git clone -b release/v6.1 --recursive https://github.com/espressif/esp-idf.git --depth 1
     cd $HOME/esp/esp-idf
     ./install.sh esp32
 
     # Check if installation is successful
     . $HOME/esp/esp-idf/export.sh 
-    idf.py --version | (grep "v5.1" && echo "Installation successful! Please restart your computer for the changes to take effect.") \
+    idf.py --version | (grep "v6.1" && echo "Installation successful! Please restart your computer for the changes to take effect.") \
         || (echo "Installation failed" && exit 1) 
     # Set IDF Alias
     echo "alias get_idf='. $HOME/esp/esp-idf/export.sh'" >> $HOME/."$_shell_"rc

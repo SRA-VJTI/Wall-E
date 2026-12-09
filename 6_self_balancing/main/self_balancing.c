@@ -18,6 +18,8 @@
 #define MAX_PWM (80.0f)
 #define MIN_PWM (60.0f)
 
+#define REVERSE_MOTOR_DIRECTION 0
+
 /**
 * Self Balancing Tuning Parameters
 * float forward_offset = 2.51f;
@@ -134,6 +136,11 @@ void balance_task(void *arg)
 
 				//bound PWM values between max and min
 				motor_pwm = bound((motor_cmd), MIN_PWM, MAX_PWM);
+
+        if (REVERSE_MOTOR_DIRECTION)
+        {
+          pitch_error = -pitch_error;
+        }
 
 				// Bot tilts upwards
 				if (pitch_error > 1)
